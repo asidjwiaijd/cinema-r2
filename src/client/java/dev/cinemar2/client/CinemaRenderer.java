@@ -134,6 +134,8 @@ public final class CinemaRenderer implements BlockEntityRenderer<CinemaEntity,Ci
         var key=new TypeKey(texture,shaders);
         var type=types.get(key);
         if(type==null){
+            // Fabric API's fabric-transitive-access-wideners-v1 makes this
+            // package-private vanilla factory accessible to dependent mods.
             type=shaders?RenderTypes.entityCutout(texture)
                 :RenderType.create("cinema_screen",RenderSetup.builder(SCREEN).withTexture("Sampler0",texture).createRenderSetup());
             types.put(key,type);
